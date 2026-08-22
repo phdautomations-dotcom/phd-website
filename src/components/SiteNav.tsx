@@ -46,6 +46,9 @@ export function SiteNav() {
           <a href="#contact" className="rounded border border-accent text-accent px-5 py-2 text-sm font-semibold hover:bg-accent hover:text-accent-foreground transition-colors">
             Contact
           </a>
+          <a href="/auth" className="rounded bg-accent text-accent-foreground px-5 py-2 text-sm font-semibold hover:opacity-90 transition-opacity">
+            Login
+          </a>
           <a href="tel:+919999502399" aria-label="Call us" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-accent hover:text-accent transition-colors">
             <Phone className="h-4 w-4" />
           </a>
@@ -70,6 +73,9 @@ export function SiteNav() {
             ))}
             <a href="#contact" onClick={() => setMenuOpen(false)} className="mt-3 rounded border border-accent text-accent px-5 py-2.5 text-sm font-semibold text-center">
               Contact
+            </a>
+            <a href="/auth" onClick={() => setMenuOpen(false)} className="mt-2 rounded bg-accent text-accent-foreground px-5 py-2.5 text-sm font-semibold text-center">
+              Login
             </a>
           </div>
         </div>
