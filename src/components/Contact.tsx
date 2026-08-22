@@ -44,6 +44,11 @@ export function Contact() {
       return;
     }
 
+    if (!supabase) {
+      setErrors({ name: "Could not submit. Please try again." });
+      return;
+    }
+
     setErrors({});
     setSubmitting(true);
     const { error } = await supabase.from("leads").insert({
