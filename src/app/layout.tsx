@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Rajdhani } from "next/font/google";
-import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, structuredData } from "@/lib/seo";
+import { Inter } from "next/font/google";
+import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, WEBSITE_CREATOR, structuredData } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const rajdhani = Rajdhani({ variable: "--font-rajdhani", subsets: ["latin"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
+  creator: WEBSITE_CREATOR,
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/` },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${rajdhani.variable} scroll-smooth`}>
+    <html lang="en-IN" className={`${inter.variable} scroll-smooth`}>
       <body className="min-h-screen bg-background text-foreground antialiased font-sans">
         {children}
         <script

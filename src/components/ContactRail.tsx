@@ -5,7 +5,7 @@ import { Phone, Mail, MessageCircle } from "lucide-react";
 const RAIL_ITEMS = [
   { href: "tel:+919999502399", label: "Call", icon: Phone },
   { href: "https://wa.me/919999502399", label: "WhatsApp", icon: MessageCircle, external: true },
-  { href: "mailto:contact@phdautomations.in", label: "Email", icon: Mail },
+  { href: "mailto:contact@phdautomations.com", label: "Email", icon: Mail },
 ];
 
 export function ContactRail() {

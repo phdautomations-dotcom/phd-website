@@ -119,6 +119,7 @@
   .section { --why-columns: minmax(0, 1fr); --why-gap: 20px; padding-block: 26px 28px; }
   .intro > p { max-width: 35ch; margin-block: 12px 4px; font-size: 17px; }
   .layout { gap: 18px; }
+  .reasons, .coverageDetails { text-align: left; }
   .reason { padding-block: 14px; }
   .reason:first-child { padding-top: 14px; border-top: 1px solid #dfe6df; }
   .reason h3 { font-size: 21px; }

@@ -97,15 +97,15 @@ export function Contact() {
               <span><small>Prefer WhatsApp?</small><strong>Share a message or part photo</strong></span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a className="contact-channel" href="mailto:contact@phdautomations.in">
+            <a className="contact-channel" href="mailto:contact@phdautomations.com">
               <span className="contact-channel-icon"><Mail size={19} strokeWidth={1.6} aria-hidden="true" /></span>
-              <span><small>Email us</small><strong>contact@phdautomations.in</strong></span>
+              <span><small>Email us</small><strong>contact@phdautomations.com</strong></span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
           <div className="contact-location">
             <MapPin size={19} strokeWidth={1.6} aria-hidden="true" />
-            <div><strong>Serving Delhi NCR &amp; all of India.</strong><address>PHD Automations, Sector 121, Greater Faridabad,<br />Haryana 121001, India</address></div>
+            <div><strong>Serving Delhi NCR &amp; all of India.</strong><address>Plot No. 129, Nahar Singh Calony,<br />Sector 3</address></div>
           </div>
         </div>
 

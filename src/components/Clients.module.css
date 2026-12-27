@@ -1,0 +1,70 @@
+.strip {
+  padding-block: 22px;
+  background: #fff;
+}
+
+.viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: clients-drift 48s linear infinite;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 72px;
+  margin: 0;
+  padding: 0 36px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 184px;
+  height: 76px;
+}
+
+.logo {
+  display: block;
+  flex-shrink: 0;
+  height: 58px;
+  background: #78877f;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.expo {
+  height: 76px;
+  mask-size: 154px auto;
+}
+
+.strip:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes clients-drift {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .strip { padding-block: 16px; }
+  .group { gap: 32px; padding-inline: 16px; }
+  .item { width: 168px; }
+  .logo { max-width: 164px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport { overflow-x: auto; }
+  .track { animation: none; }
+  .group[aria-hidden="true"] { display: none; }
+}

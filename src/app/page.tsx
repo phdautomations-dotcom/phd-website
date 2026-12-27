@@ -1,3 +1,4 @@
+import { Clients } from "@/components/Clients";
 import { SiteNav } from "@/components/SiteNav";
 import { ContactRail } from "@/components/ContactRail";
 import { Hero } from "@/components/Hero";
@@ -18,6 +19,7 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
+        <Clients />
         <SpareParts />
         <About />
         <ShopBanner />

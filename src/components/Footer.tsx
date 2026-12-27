@@ -25,7 +25,8 @@ export function Footer() {
           <h4 className="font-display text-sm font-bold text-foreground">Reach us</h4>
           <ul className="mt-4 space-y-2 text-sm">
             <li>+91 9999502399</li>
-            <li>contact@phdautomations.in</li>
+            <li><a href="mailto:contact@phdautomations.com">contact@phdautomations.com</a></li>
+            <li><address className="not-italic">Plot No. 129, Nahar Singh Calony, Sector 3</address></li>
             <li>Delhi NCR &amp; all of India</li>
           </ul>
         </div>

@@ -15,3 +15,9 @@ After deploying to the actual production domain, verify the homepage, favicon.pn
 Reference: https://developers.google.com/search/docs/appearance/favicon-in-search
 
 Service coverage is pan-India, including Delhi NCR: Delhi, Noida, Faridabad, Palwal, Gurugram and Manesar. Business and service areaServed data share this coverage. Faridabad remains the existing physical contact address, not the service boundary.
+
+## Website creator attribution
+
+Saffyre Intelligence Labs is credited as the website creator in metadata and the WebSite/WebPage JSON-LD, consistent with the visible footer credit. The homepage and social descriptions include the website attribution. PHD Automations remains the business, website name, publisher and canonical identity. This does not assert ownership, an alternate business name or a shared company identity.
+
+After production deployment, request homepage reindexing in the verified Google Search Console property. Attribution helps explain the relationship; appearing for a creator-name query is determined by the search engine and is not guaranteed.
