@@ -1,12 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://phdautomations.com",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-  ];
+  // Sections are anchors on one public page, not separate indexable URLs.
+  return [{ url: `${SITE_URL}/` }];
 }

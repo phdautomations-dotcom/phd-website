@@ -3,9 +3,9 @@ import Image from "next/image";
 export function Footer() {
   return (
     <footer className="bg-secondary/60 text-muted-foreground border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-16 grid gap-10 md:grid-cols-4">
+      <div className="wrap py-16 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
-          <Image src="/logo.png" alt="PHD Automations" width={150} height={44} className="h-11 w-auto object-contain" />
+          <Image src="/phd-automations-gear.png" alt="PHD Automations" width={2172} height={724} sizes="(max-width: 600px) 240px, 270px" className="footer-brand" />
           <p className="mt-4 text-sm max-w-md">
             Repair, maintenance and OEM-grade spare parts for CNC, VMC and HMC machines across India.
           </p>
@@ -26,16 +26,14 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             <li>+91 9999502399</li>
             <li>contact@phdautomations.in</li>
-            <li>India</li>
+            <li>Delhi NCR &amp; all of India</li>
           </ul>
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <p>© {new Date().getFullYear()} PHD Automations. All rights reserved.</p>
-          <p className="text-muted-foreground/70">
-            Shopfloor photos: <a href="https://commons.wikimedia.org/wiki/File:TGFT25_Fadal_CNC_machines_-_Taylor_Guitar_Factory.jpg" target="_blank" rel="noreferrer" className="underline hover:text-accent">Marcin Wichary</a>, <a href="https://commons.wikimedia.org/wiki/File:CNC_Swiss_turn_001.jpg" target="_blank" rel="noreferrer" className="underline hover:text-accent">Three-quarter-ten</a> (CC BY / BY-SA)
-          </p>
+        <div className="wrap py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+          <p>© 2027 PHD Automations. All rights reserved.</p>
+          <p>Powered by <span className="font-medium text-white">Saffyre Intelligence Labs</span></p>
         </div>
       </div>
     </footer>

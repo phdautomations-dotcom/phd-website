@@ -1,44 +1,6 @@
 "use client";
-
-import { motion } from "framer-motion";
-
-const SERVICES = [
-  { title: "CNC Repair", description: "Diagnostics, retrofits and breakdown repair for all CNC machines and controllers." },
-  { title: "VMC Repair", description: "Spindle, ATC and axis repair for vertical machining centers with precision alignment." },
-  { title: "HMC Repair", description: "Pallet changer, B-axis and rotary table service for horizontal machining centers." },
-  { title: "AMC Contracts", description: "Annual maintenance plans with scheduled visits, priority response and reporting." },
-  { title: "Installation & Commissioning", description: "Site prep, installation, geometry alignment and trial production handover." },
-  { title: "Breakdown Support", description: "Pan-India rapid response with on-call certified engineers to minimise downtime." },
-];
-
-// Fused directly under the hero (bg-ink, no white gap) — this is the site's
-// only dark zone, matching the reference. Everything from here down is white.
-export function Services() {
-  return (
-    <section id="services" className="bg-ink text-white">
-      <div className="mx-auto max-w-6xl px-6 pt-14 pb-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-accent font-bold">Services</p>
-        <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight">
-          Everything your shopfloor needs.
-        </h2>
-      </div>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-white/10">
-        {SERVICES.map((service, i) => (
-          <motion.article
-            key={service.title}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.4, delay: i * 0.04 }}
-            className="group relative p-8 sm:p-10 border-r border-b border-white/10 last:border-r-0 min-h-[200px] flex flex-col justify-end overflow-hidden"
-          >
-            <div className="absolute inset-x-0 bottom-0 h-1 bg-accent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
-            <h3 className="font-display text-2xl font-bold tracking-tight">{service.title}</h3>
-            <p className="mt-3 text-sm text-white/50 leading-relaxed">{service.description}</p>
-          </motion.article>
-        ))}
-      </div>
-    </section>
-  );
-}
+import { useRef } from "react";
+import Image from "next/image";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Plus } from "lucide-react";
+export function Services() { const ref = useRef<HTMLElement>(null); const { scrollYProgress } = useScroll({ target: ref, offset: ["start 100px", "end 200px"] }); const scale = useTransform(scrollYProgress, [0, .8], [1, .94]); const reduced = useReducedMotion(); return <section id="services" className="stack-section" ref={ref}><div className="wrap stack-intro"><span className="section-label">Our expertise</span><h2>For the machines<br />you depend on.</h2><p>Practical engineering.<br />From the first diagnosis to the final alignment.</p></div><div className="stack-panels wrap"><motion.article className="service-panel repair-panel" style={reduced ? {} : { scaleY: scale }}><div className="panel-media"><Image src="/photos/phd-mechanical-repair.webp" alt="Illustration of a technician inspecting a CNC spindle assembly" fill sizes="95vw"/></div><div className="panel-overlay"/><div className="panel-top"><h3>Machine repair <span>CNC, VMC &amp; HMC</span></h3><a href="#contact" className="panel-cta">Discuss a repair <Plus size={18}/></a></div><div className="panel-bottom"><p>Electrical faults. Mechanical repairs.<br />Getting your production moving again.</p><div className="panel-tags"><a href="#contact">CNC repair</a><a href="#contact">VMC repair</a><a href="#contact">HMC repair</a><ArrowUpRight size={20}/></div></div></motion.article><article className="service-panel maintenance-panel"><div className="panel-media"><Image src="/photos/phd-electrical-repair.webp" alt="Illustration of an engineer diagnosing a CNC electrical cabinet" fill sizes="95vw"/></div><div className="panel-overlay"/><div className="panel-top"><h3>Care that goes further <span>Maintenance &amp; installation</span></h3><a href="#contact" className="panel-cta">Plan your service <Plus size={18}/></a></div><div className="panel-bottom"><p>Scheduled maintenance. Careful commissioning.<br />A partner for the long run.</p><div className="panel-tags"><a href="#contact">AMC plans</a><a href="#contact">Installation</a><a href="#contact">Breakdown support</a><ArrowUpRight size={20}/></div></div></article></div></section>; }

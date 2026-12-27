@@ -7,6 +7,12 @@ import type { NextConfig } from "next";
 const ERP_APP_URL = "https://erp-sooty-nine.vercel.app";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return ["/admin/:path*", "/engineer/:path*", "/auth/:path*", "/verify/:path*", "/api/:path*"].map(source => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }));
+  },
   async rewrites() {
     return [
       { source: "/admin/:path*", destination: `${ERP_APP_URL}/admin/:path*` },

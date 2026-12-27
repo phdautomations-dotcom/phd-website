@@ -2,37 +2,46 @@
 
 import { useState } from "react";
 import { z } from "zod";
-import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, MessageCircle, Loader2, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, MapPin, Phone, Mail, MessageCircle, Loader2, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 const leadSchema = z.object({
-  name: z.string().trim().min(2, "Name is too short").max(100),
+  name: z.string().trim().min(2, "Enter your full name.").max(100),
   company: z.string().trim().max(150).optional().or(z.literal("")),
-  phone: z.string().trim().min(7, "Enter a valid phone").max(20),
-  email: z.string().trim().email("Enter a valid email").max(255).optional().or(z.literal("")),
+  phone: z.string().trim().min(7, "Enter a valid phone number.").max(20),
+  email: z.string().trim().email("Enter a valid email address.").max(255).optional().or(z.literal("")),
   machine_type: z.string().trim().max(100).optional().or(z.literal("")),
   message: z.string().trim().max(2000).optional().or(z.literal("")),
 });
 
 type LeadForm = z.infer<typeof leadSchema>;
 type FieldErrors = Partial<Record<keyof LeadForm, string>>;
-
 const EMPTY_FORM: LeadForm = { name: "", company: "", phone: "", email: "", machine_type: "", message: "" };
-
-const inputClasses = "mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors";
+const fields = [
+  { name: "name", label: "Full name", type: "text", autoComplete: "name", placeholder: "Your name", maxLength: 100, required: true },
+  { name: "phone", label: "Phone number", type: "tel", autoComplete: "tel", placeholder: "+91", maxLength: 20, required: true },
+  { name: "company", label: "Company", type: "text", autoComplete: "organization", placeholder: "Company name", maxLength: 150, required: false },
+  { name: "email", label: "Email", type: "email", autoComplete: "email", placeholder: "you@company.com", maxLength: 255, required: false },
+  { name: "machine_type", label: "Machine brand & model", type: "text", autoComplete: "off", placeholder: "e.g. CNC lathe, VMC or HMC — brand & model", maxLength: 100, required: false },
+] as const;
 
 export function Contact() {
   const [form, setForm] = useState<LeadForm>(EMPTY_FORM);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const updateField = (field: keyof LeadForm) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  const updateField = (field: keyof LeadForm) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm(prev => ({ ...prev, [field]: e.target.value }));
+    setErrors(prev => ({ ...prev, [field]: undefined }));
+    setSubmitError("");
+  };
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitError("");
     const parsed = leadSchema.safeParse(form);
     if (!parsed.success) {
       const fieldErrors: FieldErrors = {};
@@ -41,147 +50,97 @@ export function Contact() {
         if (!fieldErrors[field]) fieldErrors[field] = issue.message;
       }
       setErrors(fieldErrors);
+      const firstField = e.currentTarget.elements.namedItem(parsed.error.issues[0].path[0] as string);
+      if (firstField instanceof HTMLElement) firstField.focus();
       return;
     }
-
-    if (!supabase) {
-      setErrors({ name: "Could not submit. Please try again." });
-      return;
-    }
-
     setErrors({});
-    setSubmitting(true);
-    const { error } = await supabase.from("leads").insert({
-      name: parsed.data.name,
-      company: parsed.data.company || null,
-      phone: parsed.data.phone,
-      email: parsed.data.email || null,
-      machine_type: parsed.data.machine_type || null,
-      message: parsed.data.message || null,
-    });
-    setSubmitting(false);
-
-    if (error) {
-      setErrors({ name: "Could not submit. Please try again." });
+    if (!supabase) {
+      setSubmitError("Enquiry could not be sent. Please call or WhatsApp our team.");
       return;
     }
-    setSubmitted(true);
-    setForm(EMPTY_FORM);
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from("leads").insert({
+        name: parsed.data.name,
+        company: parsed.data.company || null,
+        phone: parsed.data.phone,
+        email: parsed.data.email || null,
+        machine_type: parsed.data.machine_type || null,
+        message: parsed.data.message || null,
+      });
+      if (error) throw error;
+      setSubmitted(true);
+      setForm(EMPTY_FORM);
+    } catch {
+      setSubmitError("Enquiry could not be sent. Your details are still here — try again, or call our team.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 bg-background">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-accent font-bold">Contact</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold tracking-tight">
-              Tell us about your machine.
-            </h2>
-            <p className="mt-4 text-muted-foreground max-w-md">
-              Share a few details and our service team will get back to you within one working day
-              with diagnostics and a quote.
-            </p>
-
-            <div className="mt-10 space-y-5">
-              <a href="tel:+919999502399" className="flex items-start gap-4">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-ink">
-                  <Phone className="h-4.5 w-4.5" />
-                </span>
-                <div>
-                  <div className="text-sm text-muted-foreground">Call us</div>
-                  <div className="font-medium">+91 9999502399</div>
-                </div>
-              </a>
-              <a href="https://wa.me/919999502399" target="_blank" rel="noreferrer" className="flex items-start gap-4">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-ink">
-                  <MessageCircle className="h-4.5 w-4.5" />
-                </span>
-                <div>
-                  <div className="text-sm text-muted-foreground">WhatsApp</div>
-                  <div className="font-medium">Chat with our team</div>
-                </div>
-              </a>
-              <a href="mailto:contact@phdautomations.in" className="flex items-start gap-4">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-ink">
-                  <Mail className="h-4.5 w-4.5" />
-                </span>
-                <div>
-                  <div className="text-sm text-muted-foreground">Email</div>
-                  <div className="font-medium">contact@phdautomations.in</div>
-                </div>
-              </a>
-              <div className="flex items-start gap-4">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-ink">
-                  <MapPin className="h-4.5 w-4.5" />
-                </span>
-                <div>
-                  <div className="text-sm text-muted-foreground">Address</div>
-                  <div className="font-medium">PHD Automations, Sector 121, Greater Faridabad, Haryana 121001, India</div>
-                </div>
-              </div>
-            </div>
+    <section id="contact" className="contact-section" aria-labelledby="contact-title">
+      <div className="wrap contact-layout">
+        <div className="contact-details">
+          <p className="section-label">Contact</p>
+          <h2 id="contact-title">Let’s talk about<br />your machine.</h2>
+          <p className="contact-intro">Repairs, maintenance and spare parts across India, including Delhi NCR: Delhi, Noida, Faridabad, Palwal, Gurugram and Manesar.</p>
+          <div className="contact-channels">
+            <a className="contact-channel" href="tel:+919999502399">
+              <span className="contact-channel-icon"><Phone size={19} strokeWidth={1.6} aria-hidden="true" /></span>
+              <span><small>Call our team</small><strong>+91 99995 02399</strong></span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <a className="contact-channel" href="https://wa.me/919999502399" target="_blank" rel="noreferrer">
+              <span className="contact-channel-icon"><MessageCircle size={19} strokeWidth={1.6} aria-hidden="true" /></span>
+              <span><small>Prefer WhatsApp?</small><strong>Share a message or part photo</strong></span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <a className="contact-channel" href="mailto:contact@phdautomations.in">
+              <span className="contact-channel-icon"><Mail size={19} strokeWidth={1.6} aria-hidden="true" /></span>
+              <span><small>Email us</small><strong>contact@phdautomations.in</strong></span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           </div>
+          <div className="contact-location">
+            <MapPin size={19} strokeWidth={1.6} aria-hidden="true" />
+            <div><strong>Serving Delhi NCR &amp; all of India.</strong><address>PHD Automations, Sector 121, Greater Faridabad,<br />Haryana 121001, India</address></div>
+          </div>
+        </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="rounded-2xl border border-border bg-secondary/40 p-6 sm:p-8"
-          >
-            {submitted ? (
-              <div className="flex flex-col items-center justify-center text-center py-10">
-                <CheckCircle2 className="h-10 w-10 text-accent" />
-                <p className="mt-4 font-display text-lg font-semibold">Thanks! We&apos;ve got your message.</p>
-                <p className="mt-1 text-sm text-muted-foreground">Our team will reach out shortly.</p>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit}>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="name" className="text-sm font-medium">Full name *</label>
-                    <input id="name" value={form.name} onChange={updateField("name")} className={inputClasses} />
-                    {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+        <div className="contact-form-panel">
+          {submitted ? (
+            <div className="contact-success" role="status">
+              <CheckCircle2 size={36} strokeWidth={1.5} aria-hidden="true" />
+              <h3>Your enquiry is with us.</h3>
+              <p>Thanks for sharing the details. Our team will get in touch about your requirement.</p>
+              <button type="button" onClick={() => setSubmitted(false)}>Send another enquiry <ArrowUpRight size={16} aria-hidden="true" /></button>
+            </div>
+          ) : (
+            <form onSubmit={onSubmit} noValidate aria-labelledby="enquiry-title" aria-busy={submitting}>
+              <div className="contact-form-heading"><h3 id="enquiry-title">Send an enquiry</h3><span>* Required</span></div>
+              <div className="contact-fields">
+                {fields.map(field => (
+                  <div key={field.name} className={field.name === "machine_type" ? "contact-field contact-field-wide" : "contact-field"}>
+                    <label htmlFor={`contact-${field.name}`}>{field.label}{field.required && <span aria-hidden="true"> *</span>}</label>
+                    <input id={`contact-${field.name}`} name={field.name} type={field.type} autoComplete={field.autoComplete} placeholder={field.placeholder} maxLength={field.maxLength} required={field.required} value={form[field.name]} onChange={updateField(field.name)} aria-invalid={!!errors[field.name]} aria-describedby={errors[field.name] ? `contact-${field.name}-error` : undefined} disabled={submitting} />
+                    {errors[field.name] && <p id={`contact-${field.name}-error`} className="contact-field-error">{errors[field.name]}</p>}
                   </div>
-                  <div>
-                    <label htmlFor="company" className="text-sm font-medium">Company</label>
-                    <input id="company" value={form.company} onChange={updateField("company")} className={inputClasses} />
-                  </div>
-                  <div>
-                    <label htmlFor="phone" className="text-sm font-medium">Phone *</label>
-                    <input id="phone" value={form.phone} onChange={updateField("phone")} className={inputClasses} />
-                    {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="text-sm font-medium">Email</label>
-                    <input id="email" type="email" value={form.email} onChange={updateField("email")} className={inputClasses} />
-                    {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label htmlFor="machine_type" className="text-sm font-medium">Machine type</label>
-                    <input id="machine_type" placeholder="e.g. CNC Lathe, VMC, HMC, brand & model" value={form.machine_type} onChange={updateField("machine_type")} className={inputClasses} />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label htmlFor="message" className="text-sm font-medium">How can we help?</label>
-                    <textarea id="message" rows={4} placeholder="Describe the issue or service required" value={form.message} onChange={updateField("message")} className={`${inputClasses} resize-none`} />
-                  </div>
+                ))}
+                <div className="contact-field contact-field-wide">
+                  <label htmlFor="contact-message">How can we help?</label>
+                  <textarea id="contact-message" name="message" rows={3} placeholder="Describe the fault, service or part you need." maxLength={2000} value={form.message} onChange={updateField("message")} aria-invalid={!!errors.message} aria-describedby={errors.message ? "contact-message-error" : undefined} disabled={submitting} />
+                  {errors.message && <p id="contact-message-error" className="contact-field-error">{errors.message}</p>}
                 </div>
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="mt-6 w-full rounded border border-accent text-accent hover:bg-accent hover:text-accent-foreground py-3.5 text-sm font-bold transition-colors disabled:opacity-60 flex items-center justify-center"
-                >
-                  {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send Inquiry"}
-                </button>
-
-                <p className="mt-3 text-xs text-muted-foreground text-center">
-                  By submitting you agree to be contacted by our team about your inquiry.
-                </p>
-              </form>
-            )}
-          </motion.div>
+              </div>
+              {submitError && <p className="contact-submit-error" role="alert">{submitError}</p>}
+              <button className="contact-submit" type="submit" disabled={submitting}>
+                {submitting ? <><Loader2 size={17} className="contact-spinner" aria-hidden="true" /> Sending enquiry…</> : <>Send enquiry <ArrowUpRight size={17} aria-hidden="true" /></>}
+              </button>
+              <p className="contact-consent">By sending, you agree to be contacted about this enquiry.</p>
+            </form>
+          )}
         </div>
       </div>
     </section>

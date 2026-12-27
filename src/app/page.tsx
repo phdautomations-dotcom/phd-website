@@ -5,6 +5,7 @@ import { Services } from "@/components/Services";
 import { SpareParts } from "@/components/SpareParts";
 import { About } from "@/components/About";
 import { ShopBanner } from "@/components/ShopBanner";
+import { ServicePartner } from "@/components/ServicePartner";
 import { WhyUs } from "@/components/WhyUs";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -20,6 +21,7 @@ export default function Home() {
         <SpareParts />
         <About />
         <ShopBanner />
+        <ServicePartner />
         <WhyUs />
         <Contact />
       </main>
