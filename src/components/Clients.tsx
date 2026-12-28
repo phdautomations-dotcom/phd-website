@@ -11,7 +11,8 @@ const clients = [
 
 export function Clients() {
   return (
-    <section className={styles.strip} aria-label="Our clients">
+    <section className={styles.strip} aria-labelledby="clients-heading">
+      <h2 id="clients-heading" className={styles.heading}>Trusted by</h2>
       <div className={styles.viewport}>
         <div className={styles.track}>
           {[0, 1].map((copy) => (

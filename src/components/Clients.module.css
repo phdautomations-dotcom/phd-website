@@ -3,6 +3,16 @@
   background: #fff;
 }
 
+.heading {
+  margin: 0 0 18px;
+  padding-inline: 24px;
+  color: #53665a;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .viewport {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
